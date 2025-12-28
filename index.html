@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Discover Canada Flashcards</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="title">
+      <h1>Discover Canada Flashcards</h1>
+      <p class="sub">Static web app (GitHub Pages friendly). Load the included CSV or upload your own.</p>
+    </div>
+    <div class="controls">
+      <label class="btn">
+        Upload CSV
+        <input id="fileInput" type="file" accept=".csv,text/csv" hidden />
+      </label>
+      <button class="btn" id="reloadBtn" title="Reload default CSV">Load default</button>
+      <button class="btn" id="shuffleBtn">Shuffle</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="row">
+        <div class="stat">
+          <div class="label">Deck</div>
+          <div id="deckName" class="value">default</div>
+        </div>
+        <div class="stat">
+          <div class="label">Card</div>
+          <div class="value"><span id="idx">0</span> / <span id="total">0</span></div>
+        </div>
+        <div class="stat">
+          <div class="label">Tag filter</div>
+          <select id="tagFilter">
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="stat">
+          <div class="label">Search</div>
+          <input id="searchInput" type="search" placeholder="Search front/back…" />
+        </div>
+      </div>
+
+      <div id="card" class="card" role="button" tabindex="0" aria-label="Flashcard. Click to flip.">
+        <div class="meta">
+          <span id="typeBadge" class="badge">—</span>
+          <span id="tagBadge" class="badge">—</span>
+          <span class="badge">p. <span id="pageBadge">—</span></span>
+        </div>
+        <div id="faceFront" class="face"></div>
+        <div id="faceBack" class="face hidden"></div>
+        <div class="hint">Click / Space to flip · ←/→ to navigate</div>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="prevBtn">← Prev</button>
+        <button class="btn" id="flipBtn">Flip</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </div>
+
+      <details class="tips">
+        <summary>Tips</summary>
+        <ul>
+          <li>Progress (index + filters) is saved in your browser (localStorage).</li>
+          <li>Put your CSV next to <code>index.html</code> and name it <code>flashcards.csv</code>, or upload any CSV with columns: <code>front</code>, <code>back</code> (optional: <code>type</code>, <code>tags</code>, <code>page</code>, <code>id</code>).</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built for studying <em>Discover Canada</em>.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
